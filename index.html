@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lami Automotive | Honest Auto Repair in Jupiter, FL</title>
+  <meta name="description" content="Lami Automotive delivers honest, fair-priced auto repair in Jupiter, Florida. Trusted local service from a certified master mechanic for all makes and models." />
+  <meta name="theme-color" content="#101820" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0d141b;
+      --bg-soft: #121c25;
+      --panel: rgba(255,255,255,0.05);
+      --panel-strong: rgba(255,255,255,0.08);
+      --text: #f4f7fb;
+      --muted: #a8b4c2;
+      --line: rgba(255,255,255,0.12);
+      --red: #c3322b;
+      --red-2: #e14a42;
+      --silver: #c8d0d8;
+      --silver-2: #93a1b1;
+      --gold: #d3a84a;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(195,50,43,0.18), transparent 28%),
+        radial-gradient(circle at left center, rgba(211,168,74,0.08), transparent 24%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .section { padding: 92px 0; }
+    .section-head { max-width: 760px; margin: 0 auto 42px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 800; margin-bottom: 16px;
+    }
+    .section-head h2, .hero-copy h1, .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .section-head h2 { font-size: clamp(2.1rem, 4vw, 3.7rem); margin-bottom: 16px; }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+    .topbar {
+      background: linear-gradient(90deg, #0a1016, #17222d);
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .topbar .container {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; padding: 10px 0; flex-wrap: wrap;
+    }
+    .topbar-group { display: flex; gap: 18px; flex-wrap: wrap; color: var(--silver); }
+    .topbar-group span { display: inline-flex; align-items: center; gap: 8px; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(13,20,27,0.84);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark {
+      width: 58px; height: 58px; border-radius: 16px;
+      background: linear-gradient(145deg, rgba(195,50,43,0.18), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong {
+      display: block; font-size: 1.05rem; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .brand-copy span { color: var(--muted); font-size: .88rem; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 22px;
+      color: var(--silver);
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .menu-btn {
+      display: none; border: 1px solid var(--line); background: transparent; color: white;
+      width: 48px; height: 48px; border-radius: 14px; font-size: 18px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 0 22px; border-radius: 16px;
+      border: 1px solid transparent; font-weight: 800; transition: .25s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      color: white; box-shadow: 0 12px 30px rgba(195,50,43,0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      border-color: var(--line); background: rgba(255,255,255,0.04); color: white;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+    .hero {
+      padding: 84px 0 72px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items: center;
+    }
+    .hero-copy h1 { font-size: clamp(3rem, 6vw, 5.6rem); margin-bottom: 18px; }
+    .hero-copy p {
+      font-size: 1.08rem; color: var(--silver); max-width: 720px; margin-bottom: 28px;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px;
+    }
+    .hero-badges span, .trust-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+      color: var(--silver);
+      font-size: .95rem; font-weight: 600;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .stat {
+      padding: 18px; border-radius: 20px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat strong { display: block; font-size: 1.8rem; color: white; }
+    .stat span { color: var(--muted); font-size: .95rem; }
+
+    .hero-card {
+      padding: 26px; border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .hero-card:before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at top right, rgba(195,50,43,0.22), transparent 30%);
+      border-radius: inherit;
+    }
+    .hero-vehicle {
+      height: 220px; border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(195,50,43,0.2), rgba(255,255,255,0.03)),
+        linear-gradient(180deg, #18232e, #0f161d);
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative; overflow: hidden; margin-bottom: 20px;
+    }
+    .hero-vehicle svg { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); }
+    .quote-box {
+      display: grid; gap: 14px;
+    }
+    .quote-box h3 { font-size: 1.4rem; }
+    .quote-box p { color: var(--silver); }
+    .rating-row { display: flex; align-items: center; gap: 10px; color: var(--gold); }
+
+    .trustbar {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+    .trustbar .container {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 26px 0;
+    }
+    .trust-pill { justify-content: center; min-height: 66px; font-weight: 700; color: white; }
+
+    .services-grid, .why-grid, .reviews-grid, .footer-grid {
+      display: grid; gap: 22px;
+    }
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .why-grid { grid-template-columns: repeat(4, 1fr); }
+    .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      position: relative;
+      padding: 30px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.035));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(195,50,43,0.6); }
+    .card:before {
+      content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transform: scaleX(0); transform-origin: left; transition: .25s ease;
+    }
+    .card:hover:before { transform: scaleX(1); }
+    .card i.icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(195,50,43,0.14); color: #ff726c; font-size: 1.25rem; margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); }
+
+    .why .card i.icon { background: rgba(211,168,74,0.14); color: var(--gold); }
+
+    .review-card {
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .stars { color: var(--gold); letter-spacing: 3px; }
+    .review-card p { color: var(--silver); }
+    .review-meta { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #7a1b18);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800;
+    }
+    .review-meta strong { display: block; }
+    .review-meta span { color: var(--muted); font-size: .9rem; }
+
+    .process-wrap {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 22px;
+    }
+    .step {
+      padding: 28px; border-radius: 24px; position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .step-number {
+      width: 52px; height: 52px; border-radius: 16px; margin-bottom: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--red), var(--red-2)); font-weight: 800;
+    }
+    .step p { color: var(--muted); }
+
+    .cta-banner {
+      padding: 38px; border-radius: 30px;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: center;
+      background: linear-gradient(135deg, rgba(195,50,43,0.18), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow);
+    }
+    .cta-banner h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 14px; }
+    .cta-banner p { color: var(--silver); max-width: 680px; }
+    .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+    footer {
+      padding: 80px 0 28px;
+      border-top: 1px solid var(--line);
+      background: rgba(0,0,0,0.18);
+    }
+    .footer-grid { grid-template-columns: 1.15fr .9fr .8fr 1fr; margin-bottom: 34px; }
+    footer h4 { margin-bottom: 16px; font-size: 1.05rem; }
+    footer p, footer li, footer a { color: var(--muted); }
+    footer ul { list-style: none; display: grid; gap: 10px; }
+    .socials { display: flex; gap: 12px; margin-top: 18px; }
+    .socials a {
+      width: 42px; height: 42px; border-radius: 14px; display: inline-flex;
+      align-items: center; justify-content: center; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+    }
+    .footer-bottom {
+      padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      color: var(--muted); font-size: .95rem;
+    }
+
+    .floating-call {
+      position: fixed; right: 18px; bottom: 18px; z-index: 40;
+      width: 64px; height: 64px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--red), var(--red-2)); color: white;
+      box-shadow: 0 20px 40px rgba(195,50,43,0.35);
+      font-size: 1.3rem;
+    }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .cta-banner, .services-grid, .reviews-grid, .footer-grid, .why-grid, .process-wrap, .trustbar .container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cta-actions { justify-content: flex-start; }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        position: absolute; left: 16px; right: 16px; top: calc(100% + 10px);
+        display: none; flex-direction: column; align-items: flex-start; gap: 16px;
+        padding: 22px; border-radius: 22px;
+        background: rgba(13,20,27,0.98); border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-actions .btn-primary { display: none; }
+      .hero-grid, .cta-banner, .services-grid, .reviews-grid, .footer-grid, .why-grid, .process-wrap, .trustbar .container, .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .topbar .container, .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .section { padding: 72px 0; }
+      .hero { padding-top: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-group">
+        <span><i class="fa-solid fa-shield-halved"></i> Certified Master Mechanic</span>
+        <span><i class="fa-solid fa-location-dot"></i> Jupiter, Florida • Toney Penna Dr</span>
+      </div>
+      <div class="topbar-group">
+        <span><i class="fa-solid fa-clock"></i> Mon–Fri 8:00 AM–5:30 PM</span>
+        <span><i class="fa-solid fa-phone-volume"></i> Call: (561) 555-0147</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="Lami Automotive home">
+        <div class="brand-mark">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e14a42"/>
+                <stop offset="100%" stop-color="#d3a84a"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="26" fill="none" stroke="url(#lg)" stroke-width="8" stroke-dasharray="8 6"/>
+            <path d="M31 64 L45 50 L39 44 L44 39 L50 45 L64 31 L71 38 L57 52 L63 58 L58 63 L52 57 L38 71 Z" fill="url(#lg)"/>
+            <path d="M23 76 L76 23" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>LAMI AUTOMOTIVE</strong>
+          <span>Honest repairs. Fair prices. Real trust.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navMenu">
+        <a href="#services">Services</a>
+        <a href="#why">Why Lami</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="tel:+15615550147"><i class="fa-solid fa-phone"></i> Call Now</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><i class="fa-solid fa-wrench"></i> Trusted Jupiter Auto Repair</div>
+          <h1>Auto repair built on honesty, skill, and fair pricing.</h1>
+          <p>
+            Lami Automotive is the local shop people trust when they want straight answers, expert work, and no games.
+            Gordon has built a reputation in Jupiter for reliable repairs, honest diagnostics, and treating customers right.
+          </p>
+          <div class="hero-badges">
+            <span><i class="fa-solid fa-star"></i> 5-star local reputation</span>
+            <span><i class="fa-solid fa-screwdriver-wrench"></i> All makes &amp; models</span>
+            <span><i class="fa-solid fa-badge-check"></i> Master mechanic experience</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:+15615550147"><i class="fa-solid fa-phone"></i> Call (561) 555-0147</a>
+            <a class="btn btn-secondary" href="#contact"><i class="fa-solid fa-file-signature"></i> Get a Quote</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>20+ Years</strong><span>Serving local drivers with trusted repairs</span></div>
+            <div class="stat"><strong>5-Star Rated</strong><span>Built through repeat customers and referrals</span></div>
+            <div class="stat"><strong>All Makes</strong><span>BMW, Porsche, Chevy, Mazda, Toyota &amp; more</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="hero-vehicle" aria-hidden="true">
+            <svg viewBox="0 0 600 300" fill="none">
+              <path d="M112 176 L160 118 C172 103 190 94 210 94 H372 C397 94 420 108 431 131 L454 176" stroke="#d8e1ea" stroke-width="10" stroke-linecap="round"/>
+              <path d="M91 177 H494 C519 177 539 195 539 219 V223 H501" stroke="#d8e1ea" stroke-width="10" stroke-linecap="round"/>
+              <path d="M97 223 H151" stroke="#d8e1ea" stroke-width="10" stroke-linecap="round"/>
+              <path d="M447 223 H504" stroke="#d8e1ea" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="181" cy="223" r="36" stroke="#e14a42" stroke-width="12"/>
+              <circle cx="418" cy="223" r="36" stroke="#e14a42" stroke-width="12"/>
+              <path d="M189 117 H365" stroke="#d3a84a" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+              <path d="M113 174 H454" stroke="#ffffff" stroke-width="5" opacity=".65"/>
+            </svg>
+          </div>
+          <div class="quote-box">
+            <div class="rating-row">
+              <span>★★★★★</span>
+              <small style="color: var(--silver);">Trusted by local drivers across Jupiter</small>
+            </div>
+            <h3>“Absolute best mechanic around.”</h3>
+            <p>
+              Customers keep saying the same thing: Gordon is honest, knowledgeable, fair, and easy to trust.
+              That's not marketing fluff. That's reputation earned over years.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trustbar">
+      <div class="container">
+        <div class="trust-pill"><i class="fa-solid fa-certificate"></i> Certified Master Mechanic</div>
+        <div class="trust-pill"><i class="fa-solid fa-car"></i> All Makes &amp; Models Welcome</div>
+        <div class="trust-pill"><i class="fa-solid fa-scale-balanced"></i> Honest, Fair Pricing</div>
+        <div class="trust-pill"><i class="fa-solid fa-comments"></i> Clear Communication</div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><i class="fa-solid fa-gear"></i> Core Services</div>
+          <h2>Professional auto repair without the runaround.</h2>
+          <p>
+            From diagnostics to major repairs, Lami Automotive handles the work with precision and honesty.
+            If it matters to the safety, reliability, or performance of your vehicle, it matters here.
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="card reveal"><i class="icon fa-solid fa-engine-warning"></i><h3>Engine Repair</h3><p>Noise, overheating, performance issues, leaks, and deeper engine concerns diagnosed the right way.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-circle-stop"></i><h3>Brake Service</h3><p>Pads, rotors, brake inspections, and stopping power you can trust when it actually matters.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-bolt"></i><h3>Electrical Systems</h3><p>Hard-to-trace electrical issues, charging problems, lights, wiring, and stubborn diagnostic faults.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-oil-can"></i><h3>Oil &amp; Maintenance</h3><p>Routine service that protects your investment and keeps small problems from becoming expensive ones.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-gears"></i><h3>Transmission Service</h3><p>Transmission concerns, drivability issues, and system checks handled with care and experience.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-magnifying-glass-chart"></i><h3>Diagnostics</h3><p>Real troubleshooting. Not guesswork. Accurate diagnosis saves time, money, and repeated headaches.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><i class="fa-solid fa-shield"></i> Why Drivers Choose Lami</div>
+          <h2>Trust is the real differentiator.</h2>
+          <p>
+            Anybody can say they fix cars. The reason people keep coming back to Lami Automotive is simpler:
+            they trust Gordon to tell them the truth and do the work right.
+          </p>
+        </div>
+        <div class="why-grid">
+          <article class="card reveal"><i class="icon fa-solid fa-award"></i><h3>Certified Master Mechanic</h3><p>Deep experience matters when the issue isn't obvious. Skill shows up in diagnosis, not just replacement.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-eye"></i><h3>Honest &amp; Transparent</h3><p>Straight answers, real recommendations, and no pressure to authorize work you don't need.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-tags"></i><h3>Fair Pricing</h3><p>Customers consistently mention reasonable pricing and real value compared to dealership quotes.</p></article>
+          <article class="card reveal"><i class="icon fa-solid fa-road"></i><h3>All Makes &amp; Models</h3><p>Domestic or import, daily driver or luxury vehicle — Lami has earned trust across the board.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><i class="fa-solid fa-star"></i> Customer Reviews</div>
+          <h2>What people actually say after the work is done.</h2>
+          <p>
+            Strong shops don’t need hype. They need results. These reviews say everything that matters.
+          </p>
+        </div>
+        <div class="reviews-grid">
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“Friendly professional, skilled services delivered with honesty and integrity from a certified master mechanic. Excellent customer service and value for your money.”</p><div class="review-meta"><div class="avatar">DS</div><div><strong>David Speigner</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“I have been taking my vehicles to Gordon for 20 years now. Absolute best mechanic around, fair prices and excellent work.”</p><div class="review-meta"><div class="avatar">TF</div><div><strong>Tiffany Ford</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“We’ve gone to Lami for years now. Gordon is great in every way. Honest, reliable &amp; knowledgeable.”</p><div class="review-meta"><div class="avatar">CC</div><div><strong>Carla Escanilla Cece</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“Gordon at Lami Automotive is the BEST! Honest, reliable &amp; great price. Lami is the only place I will bring my BMW.”</p><div class="review-meta"><div class="avatar">KB</div><div><strong>Katie Broom</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“Lami Automotive fixed my Porsche twice for a fraction of what Porsche quoted me.”</p><div class="review-meta"><div class="avatar">MP</div><div><strong>Michael J. Peragine</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“Car trouble has been a lot less stressful since being turned onto Lami Auto by a friend. I definitely recommend this business.”</p><div class="review-meta"><div class="avatar">NN</div><div><strong>Nick Norley</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“In the dicey world of finding an auto repair place, I’ve always felt comfortable here. They pay great attention to detail.”</p><div class="review-meta"><div class="avatar">BR</div><div><strong>Bob Ross</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“Very professional, convenient location on Toney Penna Dr, fair pricing and great communication.”</p><div class="review-meta"><div class="avatar">MO</div><div><strong>Marcelo Oliveira</strong><span>Google Review</span></div></div></article>
+          <article class="card review-card reveal"><div class="stars">★★★★★</div><p>“Nice to find a reasonable mechanic and someone straight up. Definitely recommend Gordon’s services!”</p><div class="review-meta"><div class="avatar">MV</div><div><strong>Murphy Vestute</strong><span>Google Review</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><i class="fa-solid fa-list-check"></i> Simple Process</div>
+          <h2>How it works at Lami Automotive.</h2>
+          <p>
+            Clean process. No confusion. No pressure. Just clear communication and quality work.
+          </p>
+        </div>
+        <div class="process-wrap">
+          <article class="step reveal"><div class="step-number">01</div><h3>Call or Stop By</h3><p>Reach out, describe the issue, and get the conversation started quickly.</p></article>
+          <article class="step reveal"><div class="step-number">02</div><h3>Accurate Diagnosis</h3><p>The problem gets inspected properly so you're not wasting money on guesses.</p></article>
+          <article class="step reveal"><div class="step-number">03</div><h3>Transparent Quote</h3><p>You get clear recommendations and fair pricing before the work moves forward.</p></article>
+          <article class="step reveal"><div class="step-number">04</div><h3>Expert Repair</h3><p>The repair gets done right so you can get back on the road with confidence.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <div class="eyebrow"><i class="fa-solid fa-phone"></i> Ready When You Are</div>
+            <h2>Ready to experience honest auto repair?</h2>
+            <p>
+              If you want a shop that values your time, explains the issue clearly, and does quality work at a fair price,
+              Lami Automotive is the move.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="tel:+15615550147"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a class="btn btn-secondary" href="mailto:service@lamiautomotive.com"><i class="fa-solid fa-envelope"></i> Email Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Lami Automotive</h4>
+          <p>
+            Honest, skilled auto repair in Jupiter, Florida. Built on trust, fair pricing, and work that holds up.
+          </p>
+          <div class="socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Google"><i class="fa-brands fa-google"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li>Diagnostics</li>
+            <li>Brake Service</li>
+            <li>Engine Repair</li>
+            <li>Electrical Repair</li>
+            <li>Maintenance</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#process">Process</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="fa-solid fa-phone"></i> (561) 555-0147</li>
+            <li><i class="fa-solid fa-envelope"></i> service@lamiautomotive.com</li>
+            <li><i class="fa-solid fa-location-dot"></i> 1234 Toney Penna Dr, Jupiter, FL</li>
+            <li><i class="fa-solid fa-clock"></i> Mon–Fri 8:00 AM–5:30 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Lami Automotive. All rights reserved.</span>
+        <span>Built for trust, clarity, and conversion.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-call" href="tel:+15615550147" aria-label="Call Lami Automotive">
+    <i class="fa-solid fa-phone"></i>
+  </a>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    if (menuBtn) {
+      menuBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+    }
+
+    document.querySelectorAll('#navMenu a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
